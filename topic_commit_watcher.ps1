@@ -56,8 +56,14 @@ function Get-GitOutput {
 function Invoke-GitCommand {
     param([string[]]$Arguments)
 
-    $output = & $git.Source -C $repositoryRoot @Arguments 2>&1
-    $exitCode = $LASTEXITCODE
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = & $git.Source -C $repositoryRoot @Arguments 2>&1
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
     Write-CommandOutput -Output @($output)
     if ($exitCode -ne 0) {
         throw "git $($Arguments -join ' ') failed with exit code $exitCode."
