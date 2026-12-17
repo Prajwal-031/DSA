@@ -44,20 +44,18 @@
 
 ### Easy
 
-1. [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) — LeetCode #104
-2. [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) — LeetCode #226
+1. [104. Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) — recursive DFS, O(n) time
+2. [226. Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) — recursive DFS, O(n) time
 
 ### Medium
 
-1. [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/) — LeetCode #94
-2. [Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) — LeetCode #101
+1. [94. Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/) — DFS with recursion or an explicit stack
+2. [101. Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) — compare mirrored subtrees
 
 ### Hard
 
-1. [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) — LeetCode #124
-2. [Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) — LeetCode #236
-
-2. Extension or real-world style follow-up
+1. [124. Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) — postorder DFS with a global best
+2. [236. Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) — recursive subtree search
 
 ---
 
@@ -68,4 +66,5 @@
 3. Solve two easy problems, then one medium, then revisit failures.
 4. Drill one hard problem slowly; focus on proof of correctness.
 
-See `python/01_basics.py` and `java/TreeBasics.java` for starter files generated with this topic.
+See [python/01_basics.py](python/01_basics.py) and [java/TreeBasics.java](java/TreeBasics.java) for implementations.
+Run Python tests with `pytest python/test_tree_basics.py`. Java tests use JUnit 5 and are in [java/test/TreeBasicsTest.java](java/test/TreeBasicsTest.java). Run them from this topic directory with `mvn test`.

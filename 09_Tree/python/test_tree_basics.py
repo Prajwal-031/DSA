@@ -18,6 +18,15 @@ def test_inorder_traversal():
     assert inorder_traversal(root) == [1, 3, 2]
 
 
+def test_inorder_traversal_empty_tree():
+    assert inorder_traversal(None) == []
+
+
+def test_inorder_traversal_preserves_duplicate_values():
+    root = TreeNode(2, TreeNode(2), TreeNode(2))
+    assert inorder_traversal(root) == [2, 2, 2]
+
+
 def test_max_depth():
     root = TreeNode(1, TreeNode(2, TreeNode(4)), TreeNode(3))
     assert max_depth(root) == 3
@@ -30,3 +39,8 @@ def test_max_depth_empty():
 def test_max_depth_single():
     root = TreeNode(5)
     assert max_depth(root) == 1
+
+
+def test_max_depth_skewed_tree():
+    root = TreeNode(1, TreeNode(2, TreeNode(3)))
+    assert max_depth(root) == 3

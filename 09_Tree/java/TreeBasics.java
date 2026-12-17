@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Tree - Interview prep (Java)
  * =============================
@@ -44,17 +47,22 @@ public class TreeBasics {
         root.right = new TreeNode(3);
         root.left.left = new TreeNode(4);
 
-        System.out.print("Inorder traversal: ");
-        inorderTraversal(root);
-        System.out.println();
+        System.out.println("Inorder traversal: " + inorderTraversal(root));
     }
 
-    public static void inorderTraversal(TreeNode root) {
-        if (root != null) {
-            inorderTraversal(root.left);
-            System.out.print(root.val + " ");
-            inorderTraversal(root.right);
+    public static List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> values = new ArrayList<>();
+        inorderTraversal(root, values);
+        return values;
+    }
+
+    private static void inorderTraversal(TreeNode node, List<Integer> values) {
+        if (node == null) {
+            return;
         }
+        inorderTraversal(node.left, values);
+        values.add(node.val);
+        inorderTraversal(node.right, values);
     }
 
     public static int maxDepth(TreeNode root) {
