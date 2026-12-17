@@ -138,3 +138,53 @@ DSA/
 **Let's start with Arrays!** → Navigate to `01_Arrays/`
 **Hash Tables completed!** → Navigate to `13_Hash Tables/`  
 **Next: Strings** → Navigate to `02_Strings/`
+
+## Topic automation
+
+Create a numbered topic folder without overwriting an existing topic:
+
+```powershell
+.\add_new_topic.ps1 -TopicName "Heaps"
+```
+
+The script reports that `14_Heaps` already exists and leaves it untouched. It automatically detects complete profiles under `topic_templates/` by topic name, including `Segment Trees`, `Two Pointer Method`, and `Sliding Window Problems`; those profiles include explanations, links, implementations, tests, and Maven configuration. Rerunning the command fills an untouched scaffold without overwriting existing code. Other topic names receive generic starter scaffolding. Every successful run refreshes the auto-generated Topic Directory below.
+
+Install a daily Windows scheduled task that commits up to 12 changed files spread across numbered topic folders at 9:00 AM:
+
+```powershell
+.\daily_commit_scheduler.ps1 -FilesPerDay 12
+```
+
+Pushing is opt-in. To enable it on first install:
+
+```powershell
+.\daily_commit_scheduler.ps1 -FilesPerDay 12 -PushToGitHub
+```
+
+Add `-ReplaceTask` when updating an existing scheduled task. The task ignores changes outside numbered topic folders and stops if the Git index already contains staged changes. To run one batch manually, add `-RunNow`. It does not create commits when there are no changed topic files.
+
+<!-- BEGIN AUTO-GENERATED TOPIC DIRECTORY -->
+## Topic Directory
+
+- [01_Arrays](<01_Arrays/README.md>)
+- [02_Strings](<02_Strings/README.md>)
+- [05_Stack](<05_Stack/README.md>)
+- [06_Trie](<06_Trie/README.md>)
+- [07_Queue](<07_Queue/README.md>)
+- [08_Linklist](<08_Linklist/README.md>)
+- [09_Tree](<09_Tree/README.md>)
+- [10_Graph](<10_Graph/README.md>)
+- [11_Pointer](<11_Pointer/README.md>)
+- [13_Hash Tables](<13_Hash Tables/README.md>)
+- [14_Heaps](<14_Heaps/README.md>)
+- [15_Dynamic Programming](<15_Dynamic Programming/README.md>)
+- [16_Greedy Algorithms](<16_Greedy Algorithms/README.md>)
+- [17_Bellman-Ford](<17_Bellman-Ford/README.md>)
+- [19_TravellingSalesman](<19_TravellingSalesman/README.md>)
+- [20_Backtracking](<20_Backtracking/README.md>)
+- [21_linear_search](<21_linear_search/README.md>)
+- [22_Segment Trees](<22_Segment Trees/README.md>)
+- [23_two_pointer_method](<23_two_pointer_method/README.md>)
+- [24_sliding_window_problems](<24_sliding_window_problems/README.md>)
+
+<!-- END AUTO-GENERATED TOPIC DIRECTORY -->
