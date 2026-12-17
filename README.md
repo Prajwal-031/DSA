@@ -163,6 +163,14 @@ Pushing is opt-in. To enable it on first install:
 
 Add `-ReplaceTask` when updating an existing scheduled task. The task ignores changes outside numbered topic folders and stops if the Git index already contains staged changes. To run one batch manually, add `-RunNow`. It does not create commits when there are no changed topic files.
 
+For per-topic automation after edits settle and tests pass, install the logon watcher:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\topic_commit_watcher.ps1 -Install -PushToGitHub
+```
+
+The watcher waits for two minutes without edits, runs that topic's PyTest and JUnit suites, then creates one commit per passing topic and pushes it to `origin`. It skips topics without tests or with failing tests, and pauses if the Git index already has staged changes. Remove it with `.\topic_commit_watcher.ps1 -Uninstall`. Its log is under `%LOCALAPPDATA%\DSA-Automation`.
+
 <!-- BEGIN AUTO-GENERATED TOPIC DIRECTORY -->
 ## Topic Directory
 
