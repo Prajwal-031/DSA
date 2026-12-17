@@ -283,8 +283,7 @@ function Start-TaskInstallation {
     $trigger = New-ScheduledTaskTrigger -AtLogOn -User $currentUser
     $principal = New-ScheduledTaskPrincipal -UserId $currentUser -LogonType Interactive -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero)
-    $task = New-ScheduledTask -Action $action -Trigger $trigger -Principal $principal -Settings $settings
-    Register-ScheduledTask -TaskName $taskName -InputObject $task -Description 'Commit and push numbered DSA topics after their tests pass and edits settle.' -Force:$ReplaceTask | Out-Null
+    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description 'Commit and push numbered DSA topics after their tests pass and edits settle.' -Force:$ReplaceTask | Out-Null
     Start-ScheduledTask -TaskName $taskName
 
     $deadline = (Get-Date).AddSeconds(15)
