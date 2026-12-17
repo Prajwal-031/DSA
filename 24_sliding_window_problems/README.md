@@ -47,7 +47,6 @@ positive-sum threshold. The threshold method accepts non-negative array values.
 most `n` times, so the variable-window scans are linear.
 
 ## Tests and demo
-
 Run Python tests from the repository root:
 
 ```powershell
