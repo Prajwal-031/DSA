@@ -4,6 +4,7 @@ The two-pointer method uses two indices or references to process a collection
 without repeatedly searching it. The pointers may start at opposite ends, move
 at different speeds, or define the sides of a sliding window.
 
+
 ## Core patterns
 
 ### Opposite ends
@@ -99,8 +100,7 @@ mvn test
 - [15. 3Sum](https://leetcode.com/problems/3sum/) - sort, fix one value, then scan with two pointers.
 - [42. Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) - track left/right maximums while moving inward.
 
-## Problem-solving checklist
-
+## Problem-solving checklis
 1. State what each pointer represents and where it starts.
 2. Write down the invariant that remains true after each move.
 3. Prove why a pointer can be advanced without skipping a valid answer.
