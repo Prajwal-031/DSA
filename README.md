@@ -194,5 +194,7 @@ The watcher waits for two minutes without edits, runs that topic's PyTest and JU
 - [22_Segment Trees](<22_Segment Trees/README.md>)
 - [23_two_pointer_method](<23_two_pointer_method/README.md>)
 - [24_sliding_window_problems](<24_sliding_window_problems/README.md>)
+- [25_Binary Search](<25_Binary Search/README.md>)
+- [26_Bit Manipulation](<26_Bit Manipulation/README.md>)
 
 <!-- END AUTO-GENERATED TOPIC DIRECTORY -->
