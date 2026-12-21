@@ -196,5 +196,6 @@ The watcher waits for two minutes without edits, runs that topic's PyTest and JU
 - [24_sliding_window_problems](<24_sliding_window_problems/README.md>)
 - [25_Binary Search](<25_Binary Search/README.md>)
 - [26_Bit Manipulation](<26_Bit Manipulation/README.md>)
+- [27_2d_array](<27_2d_array/README.md>)
 
 <!-- END AUTO-GENERATED TOPIC DIRECTORY -->
