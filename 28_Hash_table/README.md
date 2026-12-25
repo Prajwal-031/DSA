@@ -18,6 +18,33 @@ frequency counts, grouping, or lookup by a previously seen value.
 5. **Key stability:** A key's hash and equality behavior must not change while
    the key is stored in a hash table.
 
+## Hash functions
+
+A hash function converts a key into an integer that is used to select a bucket.
+A useful hash function is deterministic and distributes the keys in the
+expected workload across buckets. It does not need to produce a unique value:
+collisions are expected, and the table resolves them by checking key equality.
+
+The table typically reduces the hash to a bucket index, for example with
+`hash(key) % number_of_buckets`. Hash functions should be chosen for the key
+type and workload; mutable keys are especially risky because changing a key's
+hash after insertion can make its entry unreachable.
+
+## When to use a hash table
+
+Use a hash table when you need fast expected-time lookup by key, membership
+checks, or aggregation of values by a key. Common examples include:
+
+- Counting occurrences, such as character frequencies.
+- Checking whether an item has already been seen.
+- Grouping records by a normalized or computed key.
+- Remembering previously visited values or states during a scan.
+
+Prefer a different structure when you need items kept in sorted order, efficient
+range queries, or predictable worst-case lookup time. Hash-table operations
+also rely on a well-distributed hash function and can take O(n) in the worst
+case.
+
 ## Complexity
 
 Let `n` be the number of entries and `m` the number of buckets.
